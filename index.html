@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSEAD Lead the Future – Landing page prototype</title>
+<meta name="claude:search" content="Prototype landing page for INSEAD Lead the Future, a 12-month online executive education programme marketed in India by TimesPro. Visitors read the programme overview, curriculum timeline, faculty, dates and fee, FAQs, and fill an advisor enquiry form. Clean white and INSEAD green design with circular photography, set in Roboto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: INSEAD Executive Education – warm, formal, inviting; British English, sentence case.
+   IDEA: an INSEAD programme prospectus on screen – white paper, September green, the Roundel's full circle.
+   PICTURE: Europe Campus signage held in a full circle, with soft concentric green circles behind (no semicircles: MBA-only).
+   COLOUR and TYPE: white + September green #00684B, January/February greens for bands, one primary-green band; Roboto only.
+   LAYOUT: logo bar, hero + key facts strip, sticky jump nav, alternating white/tint sections, enquiry banner, co-branded footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1C2629);--ink:light-dark(#1C2629,#EFF2F4);--mut:light-dark(#55595B,#B2B8BC);--g:light-dark(#00684B,#88C697);--gd:#00684B;--tint:light-dark(#E9F4EA,#262F32);--tint2:light-dark(#D7EAD9,#3C4448);--line:light-dark(#D5DADD,#3C4448);--card:light-dark(#fff,#262F32);--sh:0 1px 2px rgba(0,56,55,.06),0 18px 40px -22px rgba(0,56,55,.32);--sh2:0 2px 4px rgba(0,56,55,.06),0 28px 56px -26px rgba(0,56,55,.42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;text-align:left}
+h1,h2,h3{font-weight:500;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);color:var(--g)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}.band{padding:clamp(48px,6vw,88px) 0}.tint{background:var(--tint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:24px;font:500 16px Roboto,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--gd);background:var(--gd);color:#fff}.btn.ghost{background:transparent;color:var(--g);border-color:var(--g)}
+.btn:hover{background:#005548;color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #57AF80;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;border-bottom:1px solid #DFE6EA}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:96px;flex-wrap:nowrap;padding-block:14px}
+.top .insead{height:80px;width:auto;display:block}.partner{display:flex;align-items:center;gap:14px;color:#55595B;font-size:13px;line-height:1.3}.partner img{height:34px;width:auto;display:block}
+.top .wrap{min-height:112px}@media(max-width:600px){.top .wrap{min-height:84px}.top .insead{height:60px}.partner span{display:none}.partner img{height:28px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <img class="insead" src="assets/insead-ee-logo.png" alt="INSEAD Executive Education" width="560" height="290">
+    <div class="partner"><span>Marketing partner<br>in India</span><img src="assets/timespro-logo-dark.png" alt="TimesPro" width="779" height="376"></div>
+  </div>
+</header>
+
+<style>
+.hero{background:#00403C;color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(36px,4vw,56px)}
+.hero .txt{padding-top:8px}
+.kick{color:#C6E1C8;font-weight:500;font-size:15px;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,4.2vw,56px);font-weight:400;line-height:1.04;letter-spacing:-.01em;margin-bottom:18px;color:#fff}
+.hero .lede{font-size:clamp(16.5px,1.25vw,18px);font-weight:300;line-height:1.55;max-width:58ch;margin-bottom:24px;color:#E9F4EA}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{background:#fff;color:#00684B;border-color:#fff}.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.hero .btn:hover{background:#E9F4EA;color:#00684B;border-color:#E9F4EA}.hero .btn.ghost:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+.hero .hero-img{display:block;width:100%;height:auto;margin-top:clamp(18px,2.5vw,32px)}
+.hero .hf{color:var(--ink)}.hero .hf .btn{background:var(--gd);color:#fff;border-color:var(--gd)}.hero .hf .btn:hover{background:#005548;border-color:#005548;color:#fff}.hero .hf .btn.ghost{background:transparent;color:var(--g);border-color:var(--g)}
+.hf .f input,.hf .f select{min-height:44px}.hf .chk{margin:4px 0 14px;font-size:13.5px}
+@media(max-width:1040px){.hero .wrap{grid-template-columns:1fr}.hero .hf{max-width:560px}}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kick">INSEAD Executive Education · Online programme</p>
+      <h1 id="h1">INSEAD Lead the Future</h1>
+      <p class="lede">Advance your leadership and reshape the future. Designed for mid-to-senior executives, this transformative 12-month hybrid blended programme equips you to navigate volatility, master strategic innovation, AI and financial analysis, and create enduring value across your organisation.</p>
+      <div class="ctas">
+        <a class="btn" href="#enquire" data-intent="brochure">Download brochure</a>
+        <a class="btn ghost" href="#enquire" data-intent="advisor">Speak to an advisor</a>
+      </div>
+      <img class="hero-img" src="assets/ltf-hero-banner.jpg" alt="INSEAD Lead the Future banner: a participant walks past a Lead the Future stand on campus, framed by INSEAD circles" width="1279" height="399">
+    </div>
+    <div class="form hf" id="heroform" role="region" aria-label="Download the brochure or speak to an advisor">
+      <form class="lead" id="h-lead" novalidate>
+        <div class="seg" role="radiogroup" aria-label="I would like to">
+          <label><input type="radio" name="h-intent" value="brochure" checked><span>Download brochure</span></label>
+          <label><input type="radio" name="h-intent" value="advisor"><span>Speak to an advisor</span></label>
+        </div>
+        <div class="f"><label for="h-nm">Full name</label><input id="h-nm" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="h-em">Work email</label><input id="h-em" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="h-mb">Mobile number</label><div class="ph-row"><input value="+91" aria-label="Country code" readonly tabindex="-1"><input id="h-mb" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required></div></div>
+        <div class="f"><label for="h-ex">Total work experience</label><select id="h-ex" name="exp" required><option value="">Select</option><option>Under 8 years</option><option>8 to 12 years</option><option>13 to 20 years</option><option>Over 20 years</option></select></div>
+        <label class="chk"><input type="checkbox" id="h-ok" required><span>I agree to be contacted by TimesPro about INSEAD Lead the Future by phone, email or WhatsApp.</span></label>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit">Download brochure</button>
+        <p class="note">Prototype form: submissions are not sent anywhere.</p>
+      </form>
+      <div class="thanks" hidden><h3>Thank you</h3><p class="tymsg"></p><button class="btn ghost again" type="button">Send another enquiry</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.facts li{padding:22px 20px 22px 0;margin-right:20px;border-right:1px solid var(--line)}.facts li:last-child{border-right:0;margin-right:0}
+.facts .k{font-size:13px;color:var(--mut)}.facts .v{font-size:20px;font-weight:500;color:var(--g);line-height:1.25;margin:2px 0 4px;white-space:nowrap}.facts .s{font-size:14px;color:var(--mut);line-height:1.4}
+@media(max-width:1000px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-right:16px}.facts li:last-child{grid-column:1/-1;border-bottom:0}}
+@media(max-width:420px){.facts ul{grid-template-columns:1fr}}
+</style>
+<section class="facts" aria-label="Key facts">
+  <div class="wrap">
+    <ul>
+      <li><div class="k">Programme starts</div><div class="v">31 March 2027</div><div class="s">Concludes 22 March 2028 on the Europe Campus, France</div></li>
+      <li><div class="k">Format</div><div class="v">Hybrid blended</div><div class="s">Online modules + live virtual sessions + three-day Capstone on campus</div></li>
+      <li><div class="k">Duration</div><div class="v">12 months</div><div class="s">Cohort-paced, with flexibility each week</div></li>
+      <li><div class="k">Programme fee</div><div class="v">₹21,94,500</div><div class="s">One-time fee</div></li>
+      <li><div class="k">Credential and benefits</div><div class="v">INSEAD certificate<br>Lifelong Affiliate</div><div class="s">Certificate of Completion, plus Learning Hub Premium and a 15% preferential rate on future INSEAD programmes</div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.jump{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;align-items:center;gap:16px}
+.jump nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.jump nav::-webkit-scrollbar{display:none}
+.jump nav a{flex:none;padding:18px 12px;color:var(--mut);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+.jump nav a:hover{color:var(--ink)}.jump nav a.on{color:var(--g);border-bottom-color:var(--g);font-weight:500}
+.jump .btn{min-height:40px;padding:0 18px;font-size:15px;flex:none}
+@media(max-width:760px){.jump .btn{display:none}}
+</style>
+<div class="jump">
+  <div class="wrap">
+    <nav aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#key-outcomes">Key outcomes</a><a href="#curriculum">Curriculum</a><a href="#learning-experience">Learning experience</a><a href="#who-should-attend">Who should attend</a><a href="#faculty">Faculty</a><a href="#participant-stories">Participant stories</a><a href="#schedule">Schedule</a>
+    </nav>
+    <a class="btn" href="#enquire" data-intent="brochure">Download brochure</a>
+  </div>
+</div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.lead{font-size:18px;font-weight:300}
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}.gl:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.gl .n{font-size:40px;font-weight:300;color:var(--g);line-height:1}.gl h3{margin:10px 0 6px;font-size:17px}.gl p{font-size:15px;color:var(--mut);margin:0}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:460px){.glance{grid-template-columns:1fr}}
+</style>
+<section class="band" id="overview">
+  <div class="wrap two">
+    <div>
+      <h2>Advance your leadership. Reshape the future.</h2>
+      <p class="lead" style="margin-top:22px">INSEAD Lead the Future is INSEAD's flagship online leadership programme, designed to accelerate executive capabilities for an increasingly complex and rapidly changing world. Leveraging INSEAD's pioneering expertise in leadership development, the programme broadens your strategic perspective while sharpening your execution focus, so you can respond to disruption and deliver sustainable value for all stakeholders.</p>
+      <p>Across a rigorous 12-month journey spanning strategy, innovation, artificial intelligence, organisational behaviour and financial analysis, you continuously translate research-backed frameworks into practice. Through Action Learning Practices (ALP), customisable electives and a Capstone on the Europe Campus in Fontainebleau, you engage with world-renowned faculty, expert coaches and a diverse global cohort of change-makers.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px;color:var(--mut);font-weight:400;font-size:16px">At a glance</h3>
+      <div class="glance">
+        <div class="gl"><div class="n">3</div><h3>Core value pillars</h3><p>Sensing Value, Delivering Value and Sustaining Value</p></div>
+        <div class="gl"><div class="n">4 + 3</div><h3>Customisable curriculum</h3><p>Four core modules, one live virtual programme and three electives chosen from 12 options</p></div>
+        <div class="gl"><div class="n">3 days</div><h3>Capstone in France</h3><p>Face-to-face workshops, live cases, a sector workshop and graduation in Fontainebleau</p></div>
+        <div class="gl"><div class="n">15%</div><h3>Lifelong INSEAD Affiliate status</h3><p>INSEAD Learning Hub Premium, webinars and a 15% preferential rate on future Executive Education programmes</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.outs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.outs li{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 28px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.outs li:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.outs .ic{width:52px;height:52px;border-radius:50%;background:light-dark(#E9F4EA,#3C4448);color:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:18px;flex:none}.outs .ic svg{width:28px;height:28px;display:block}
+.outs .no{position:absolute;top:22px;right:24px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.outs h3{margin-bottom:8px}.outs p{color:var(--mut);margin:0;font-size:15.5px}
+.outs li.ft{grid-row:span 2;min-height:380px;padding:32px;background:radial-gradient(circle at calc(100% - 115px) 145px,rgba(255,255,255,.06) 0 75px,transparent 76px),radial-gradient(circle at 100% 0,transparent 0 168px,rgba(255,255,255,.16) 168px 170px,rgba(255,255,255,.04) 170px 216px,rgba(255,255,255,.025) 216px 262px,transparent 262px),var(--gd);border-color:var(--gd);color:#fff;box-shadow:0 2px 4px rgba(0,56,55,.08),0 36px 70px -32px rgba(0,56,55,.6)}
+.outs li.ft>*{position:relative;z-index:1}.outs li.ft .no{position:absolute;color:#C6E1C8}
+.outs li.ft .ic{margin-top:auto;width:68px;height:68px;background:rgba(255,255,255,.14);color:#fff}.outs li.ft .ic svg{width:36px;height:36px}
+.outs li.ft h3{font-size:clamp(24px,2.2vw,30px);font-weight:400;margin-bottom:12px}.outs li.ft p{color:#E9F4EA;font-size:17px;font-weight:300}
+@media(max-width:980px){.outs{grid-template-columns:repeat(2,minmax(0,1fr))}.outs li.ft{grid-column:1/-1;grid-row:auto;min-height:280px}}
+@media(max-width:600px){.outs{grid-template-columns:1fr}.outs li.ft{min-height:0;padding:26px}}
+</style>
+<section class="band tint" id="key-outcomes">
+  <div class="wrap">
+    <h2>Key outcomes and leadership impact</h2>
+    <ul class="outs">
+      <li class="ft"><span class="no">01</span><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2.2"/></svg></span><h3>Enterprise leadership</h3><p>Lead yourself, your team and your organisation by mastering research-backed frameworks built to navigate a turbulent global business environment.</p></li>
+      <li><span class="no">02</span><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path d="M24 12h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1v4l-5-4h-6"/></svg></span><h3>Global peer and coach feedback</h3><p>Engage with world-renowned INSEAD faculty, expert coaches and a diverse international cohort, developing your leadership through actionable, personalised feedback across plenary sessions and breakouts.</p></li>
+      <li><span class="no">03</span><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="14" cy="18" r="10"/><circle cx="14" cy="18" r="5"/><path d="M14 18 27 5M22 5h5v5"/></svg></span><h3>Real-time business application</h3><p>Advance your strategic understanding and personal growth by applying concepts immediately to real-world organisational challenges through your Action Learning Practices.</p></li>
+      <li><span class="no">04</span><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 26C6 14 13 6 27 5c0 14-8 21-19 21Z"/><path d="M6 26 18 14"/></svg></span><h3>Sustainable value creation</h3><p>Drive enduring value and meaningful transformation across your leadership practice and enterprise.</p></li>
+      <li><span class="no">05</span><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 4a8 8 0 0 0-5 14.2c1 .9 1.6 2 1.6 3.3V22h6.8v-.5c0-1.3.6-2.4 1.6-3.3A8 8 0 0 0 16 4Z"/><path d="M12.6 25.5h6.8M14 29h4"/></svg></span><h3>Innovation transformation</h3><p>Build repeatable processes to generate, test and execute innovative ideas, helping your organisation shift from purely execution-oriented to innovation-led.</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--tint2)}
+.tl>li{position:relative;padding:0 0 30px 52px}.tl>li::before{content:"";position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid #88C697}
+.tl>li.core::before{background:var(--gd);border-color:var(--gd)}.tl>li.live::before{border-color:var(--gd)}
+.tl .meta{font-size:14px;color:var(--g);font-weight:500;margin-bottom:4px}
+.tl h3{margin-bottom:8px}.tl ul{margin:0;padding-left:18px;color:var(--mut)}.tl ul li{margin:4px 0;max-width:72ch}.tl p{color:var(--mut);margin:0}
+.streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:12px}
+.st{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);box-shadow:var(--sh)}.st h4{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--g)}.st ul{padding-left:16px;font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);margin-top:18px}.key span{display:inline-flex;align-items:center;gap:8px}.key i{width:14px;height:14px;border-radius:50%;border:2px solid #88C697;display:inline-block}.key i.c{background:var(--gd);border-color:var(--gd)}.key i.l{border-color:var(--gd)}
+.cur{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}.cur .side{position:sticky;top:84px}
+.inline-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:8px;padding:22px 24px;border-radius:16px;background:var(--tint)}
+.inline-cta p{margin:0;font-weight:500}
+@media(max-width:980px){.cur{grid-template-columns:1fr}.cur .side{position:static}}@media(max-width:760px){.streams{grid-template-columns:1fr}}
+</style>
+<section class="band" id="curriculum">
+  <div class="wrap cur">
+   <div class="side">
+    <h2>Curriculum architecture</h2>
+    <p class="lead" style="margin-top:20px">Built on three core pillars (Sensing Value, Delivering Value and Sustaining Value), the 12-month journey integrates four core modules, a synchronous live virtual decision-making programme, three self-selected electives and a three-day face-to-face Capstone in Fontainebleau.</p>
+    <div class="key" aria-hidden="true"><span><i class="c"></i>Core module (online)</span><span><i class="l"></i>Live virtual session</span><span><i></i>Electives and Capstone</span></div>
+    <div class="inline-cta" style="margin-top:28px"><p>Want the full module-by-module detail?</p><a class="btn" href="#enquire" data-intent="brochure">Download the detailed syllabus and brochure</a></div>
+   </div>
+    <ol class="tl" style="margin-top:0">
+      <li class="live"><div class="meta">Half day · Live virtual</div><h3>Onboarding: welcome and programme introduction</h3><p>Cohort orientation, platform familiarisation and initial alignment for the 12-month learning journey.</p></li>
+      <li class="core"><div class="meta">Core module 1 · 5 weeks · Online</div><h3>Fostering Innovation in an Age of Disruption</h3><ul><li>Understand the dynamics of digital disruption and the traits of leaders who drive innovation.</li><li>Acquire tools and frameworks to build a repeatable innovation process and translate ideas into action.</li><li>Enable your organisation to foster innovation and stay ahead of competitors.</li></ul></li>
+      <li class="live"><div class="meta">Live virtual programme · Three half days · Synchronous</div><h3>Effective Decision Making for Leaders</h3><ul><li>Apply practical frameworks from management science and psychology to strengthen executive judgement.</li><li>Use simple data science techniques and structured experiments to improve individual and team decisions.</li></ul></li>
+      <li class="core"><div class="meta">Core module 2 · 5 weeks · Online</div><h3>Strategy in a Digital and AI World</h3><ul><li>Analyse market dynamics and competitive forces to uncover opportunities for value creation and capture.</li><li>Design and execute strategies by aligning competitive positioning, organisational resources and capabilities amid uncertainty.</li><li>Apply strategic frameworks to digital transformation and AI through immersive AI-powered role plays.</li></ul></li>
+      <li class="live"><div class="meta">Half day · Live virtual</div><h3>Introduction to electives</h3><p>Guided presentation and selection of your three elective modules, aligned with your leadership objectives.</p></li>
+      <li class="core"><div class="meta">Core module 3 · 6 weeks · Online</div><h3>Leadership in Disruptive Times</h3><ul><li>Equip teams with practical tools to make fair, critical decisions under pressure.</li><li>Diagnose the actual culture of your organisation (beyond the aspirational one) and learn how to shape it.</li><li>Navigate and manage the competing, contradictory forces firms face in fast-paced environments.</li></ul></li>
+      <li class="core"><div class="meta">Core module 4 · 4 weeks · Online</div><h3>Mastering Financial Analysis</h3><ul><li>Connect financial reporting directly to sustainable, long-term value creation.</li><li>Apply tools and frameworks to evaluate your organisation's financial health.</li><li>Build fluency in the language of finance to make courageous, holistic strategic decisions.</li></ul></li>
+      <li class="live"><div class="meta">Half day · Live virtual</div><h3>Core Project Seminars</h3><p>Present your Core Project for structured peer review and synthesise insights before advancing to electives.</p></li>
+      <li><div class="meta">Choose 3 of 12 · 5 weeks each · On demand, online, in parallel</div><h3>Elective modules: customise your journey</h3>
+        <div class="streams">
+          <div class="st"><h4>Sensing Value</h4><ul><li>Designing and Building Digital Partnerships and Ecosystems</li><li>Marketing Strategies in a Digital World</li><li>Mastering AI for Your Organisation</li><li>Mastering Creativity and Design Thinking</li></ul></div>
+          <div class="st"><h4>Delivering Value</h4><ul><li>Leadership Excellence and Influence</li><li>Communicating with Impact</li><li>Leading Diversity and Inclusion</li><li>Negotiation Excellence</li><li>Emerging Leaders Programme</li></ul></div>
+          <div class="st"><h4>Sustaining Value</h4><ul><li>Management Accounting</li><li>Building a Circular Economy</li><li>Sustainable Finance</li></ul></div>
+        </div>
+      </li>
+      <li style="padding-bottom:0"><div class="meta">3 days · Europe Campus, Fontainebleau, France</div><h3>Capstone: workshop and graduation</h3><p>Conclude the programme with two days of face-to-face workshops and a live case, followed by a half-day sector workshop and a half-day graduation ceremony.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.lx{display:block}
+.lxhead{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:end}.lxhead .lead{margin:0}
+.lx>.vid{aspect-ratio:1279/720;background:#000;margin-top:clamp(28px,3.5vw,44px);border-radius:28px;box-shadow:0 2px 4px rgba(0,56,55,.08),0 48px 90px -40px rgba(0,56,55,.6)}
+.lx>.vid .play{width:96px;height:96px;margin:-48px 0 0 -48px;box-shadow:0 0 0 14px rgba(255,255,255,.22),0 16px 40px -10px rgba(0,0,0,.55)}.lx>.vid .play::before{left:38px;top:30px;border-left-width:27px;border-top-width:18px;border-bottom-width:18px}
+.lx>.vid .vl{left:clamp(20px,3vw,36px);bottom:clamp(16px,2.5vw,30px);font-size:clamp(16px,1.6vw,22px)}
+.vid{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#1C2629;box-shadow:var(--sh2)}
+.vid iframe,.yt{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:none;display:block}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.yt:hover img{transform:scale(1.03)}.lx>.vid .yt img{object-fit:contain}.lx>.vid .yt:hover img{transform:none}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,40,40,.55),transparent 55%)}
+.yt .play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px rgba(255,255,255,.22),0 12px 30px -8px rgba(0,0,0,.5);z-index:1}
+.yt .play::before{content:"";position:absolute;left:29px;top:23px;border-left:20px solid #00684B;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.yt .vl{position:absolute;left:20px;bottom:16px;right:20px;z-index:1;color:#fff;font:500 16px/1.3 Roboto,sans-serif;text-align:left}
+.lx dl{margin:clamp(28px,3.5vw,44px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px}.lx dl>div{border-top:3px solid var(--gd);padding-top:16px}.lx dt{font-weight:500;font-size:17px}.lx dd{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+@media(max-width:980px){.lx dl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.lxhead{grid-template-columns:1fr}}@media(max-width:520px){.lx dl{grid-template-columns:1fr}.lx>.vid{border-radius:18px}.lx>.vid .play{width:72px;height:72px;margin:-36px 0 0 -36px}.lx>.vid .play::before{left:29px;top:23px;border-left-width:20px;border-top-width:13px;border-bottom-width:13px}}
+</style>
+<section class="band tint" id="learning-experience">
+  <div class="wrap lx">
+    <div class="lxhead">
+      <h2>The INSEAD learning experience</h2>
+      <p class="lead">A next-generation hybrid blended journey combining asynchronous flexibility with live virtual sessions, AI-powered simulations, coach-guided Action Learning Practices and a Capstone on campus.</p>
+    </div>
+    <figure class="vid"><a class="yt" href="https://www.youtube.com/watch?v=GMbZ8OL6_go" target="_blank" rel="noopener" aria-label="INSEAD Lead the Future programme video (opens YouTube)"><img src="assets/programme-video-thumb.jpg" alt="" width="1279" height="720"><span class="play"></span><span class="vl">Watch the programme video</span></a></figure>
+      <dl>
+        <div><dt>Flexible, high-impact delivery</dt><dd>Asynchronous online modules designed by INSEAD faculty translate complex leadership concepts into accessible formats that fit demanding executive schedules.</dd></div>
+        <div><dt>Multi-dimensional interaction</dt><dd>Video lectures are reinforced with quizzes, simulations, AI-powered role plays, online discussion forums, live faculty calls, webinars, Townhalls, Leader Forums, learning partner groups and Virtual Cocktails.</dd></div>
+        <div><dt>Action Learning Practices and Core Project</dt><dd>Guided by an expert Learning Coach across all four core modules, you scope a real workplace challenge, apply weekly frameworks and synthesise your work into a Core Project presented for peer review.</dd></div>
+        <div><dt>Capstone on the Europe Campus</dt><dd>Bring your global cohort experience together in person with three days of intensive workshops, live cases, sector sessions and graduation on the INSEAD Europe Campus in Fontainebleau, France.</dd></div>
+      </dl>
+  </div>
+</section>
+
+<style>
+.whogrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.whoimg{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 36px 64px -36px rgba(0,56,55,.55)}.whoimg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
+.who div{border-top:3px solid var(--gd);padding-top:16px}.who h3{margin-bottom:8px}.who p{color:var(--mut);margin:0;font-size:15.5px}
+@media(max-width:980px){.whogrid{grid-template-columns:1fr}}@media(max-width:520px){.who{grid-template-columns:1fr}}
+</style>
+<section class="band" id="who-should-attend">
+  <div class="wrap">
+    <h2>Who should attend?</h2>
+    <div class="whogrid">
+    <figure class="whoimg"><img src="assets/lecture-theatre.jpg" alt="A faculty session being filmed in a lecture theatre" width="1800" height="1013"></figure>
+    <div class="who">
+      <div><h3>Senior executives</h3><p>Leaders seeking diverse lenses, perspectives and frameworks to drive enterprise innovation and deliver sustainable impact.</p></div>
+      <div><h3>Mid-level leaders</h3><p>Experienced managers looking to broaden cross-functional competencies and elevate both team performance and personal leadership.</p></div>
+      <div><h3>High-potential managers</h3><p>Rising leaders building the strategic, financial and behavioural toolkit required to fast-track their leadership trajectory.</p></div>
+      <div><h3>Enterprising professionals</h3><p>Visionary leaders eager to collaborate and exchange expertise with a heterogeneous global cohort across roles, industries and geographies.</p></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pd{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:32px}
+.pd .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--tint2);max-width:320px;box-shadow:0 0 0 10px var(--bg),0 0 0 11.5px #57AF80,var(--sh2)}.pd .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.pd .nm{font-size:24px;font-weight:500;margin:0 0 6px}.pd .ttl{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:22px}
+.pd blockquote{margin:0;font-size:clamp(18px,1.6vw,21px);font-weight:300;line-height:1.6;border-left:3px solid var(--gd);padding-left:22px;max-width:62ch}
+@media(max-width:760px){.pd{grid-template-columns:1fr}.pd .ph{max-width:220px}}
+</style>
+<section class="band tint" id="faculty">
+  <div class="wrap">
+    <h2>Programme Director</h2>
+    <div class="pd">
+      <div class="ph"><img src="assets/charles-galunic.jpg" alt="Charles Galunic" width="733" height="900"></div>
+      <div>
+        <p class="nm">Charles Galunic</p>
+        <p class="ttl">Programme Director, INSEAD Lead the Future<br>Professor of Organisational Behaviour<br>The Aviva Chaired Professor of Leadership and Responsibility, INSEAD</p>
+        <blockquote>"As leaders grapple with today's complex world, they look to create lasting value amidst all the noise and obstacles. INSEAD Lead the Future enables executives to gain specialised tools to expand their capabilities, and to develop their vision to create enduring value and impact for their stakeholders. The programme's impactful and rigorous 12-month learning journey helps executives to see the world through multiple lenses and drive meaningful impact and relevant results."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cred{background:var(--gd);color:#fff;position:relative;overflow:hidden}.cred h2{color:#fff}.cred .wrap{position:relative}
+.cred::before,.cred::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);pointer-events:none}
+.cred::before{right:-160px;top:-200px;width:560px;height:560px;box-shadow:0 0 0 70px rgba(255,255,255,.03),0 0 0 140px rgba(255,255,255,.02)}
+.cred::after{left:-120px;bottom:-220px;width:380px;height:380px}
+.credgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.cert{margin:0}.cert img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.05),0 40px 80px -30px rgba(0,20,20,.75),0 18px 36px -24px rgba(0,20,20,.55)}
+.cert figcaption{font-size:13.5px;color:#C6E1C8;margin-top:14px}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+.cards div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:20px 22px;box-shadow:0 24px 48px -28px rgba(0,30,30,.6);backdrop-filter:blur(4px)}
+.cards svg{width:40px;height:40px;display:block;grid-row:span 2}.cards h3{margin-bottom:6px;font-size:17px}.cards p{margin:0;color:#E9F4EA;font-size:15.5px}
+@media(max-width:900px){.credgrid{grid-template-columns:1fr}}
+</style>
+<section class="band cred" id="credential">
+  <div class="wrap">
+    <h2>Earn an official INSEAD certificate and lifelong Affiliate status</h2>
+    <div class="credgrid">
+    <figure class="cert"><img src="assets/sample-certificate.jpg" alt="Sample INSEAD Lead the Future Certificate, marked Example, signed by the Dean of Executive Education and the Programme Director" width="1684" height="1191"><figcaption>Sample certificate. Yours will carry your name and cohort dates.</figcaption></figure>
+    <div class="cards">
+      <div><svg viewBox="0 0 40 40" fill="none" stroke="#C6E1C8" stroke-width="1.6" aria-hidden="true"><rect x="5" y="8" width="30" height="21" rx="2"/><path d="M11 15h18M11 20h11"/><circle cx="28" cy="27" r="5"/><path d="M25.5 31.5 24 37l4-2 4 2-1.5-5.5"/></svg><h3>Official INSEAD Lead the Future Certificate of Completion</h3><p>Awarded upon successfully completing all programme activities, Action Learning Practices and the Capstone in Fontainebleau.</p></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke="#C6E1C8" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="2.5"/></svg><h3>Lifelong INSEAD Affiliate status</h3><p>Graduates join INSEAD's lifelong learning ecosystem, with access to INSEAD Affiliate webinars, selected pop-up programmes, newsletters, a Premium subscription to the INSEAD Learning Hub and a 15% preferential rate on future INSEAD Executive Education programmes.</p></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke="#C6E1C8" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c4 4 6 9 6 14s-2 10-6 14c-4-4-6-9-6-14s2-10 6-14Z"/></svg><h3>A global leadership community</h3><p>Connect with a global leadership community anchored across INSEAD's Europe Campus (Fontainebleau), Asia Campus (Singapore), Middle East Campus (Abu Dhabi) and San Francisco Hub for Business Innovation.</p></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stories{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,5vw,80px);align-items:center}
+.stories h2{font-size:clamp(32px,4vw,48px)}
+.deckwrap{position:relative;padding:9% 9% 3% 0}
+.deckwrap::before,.deckwrap::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.deckwrap::before{width:62%;aspect-ratio:1;right:-6%;top:-12%;border:1.5px solid #57AF80;opacity:.55}
+.deckwrap::after{width:44%;aspect-ratio:1;left:-8%;bottom:-14%;background:var(--tint2);opacity:.7}
+.deck{position:relative;aspect-ratio:16/9;z-index:1}
+.deck .vid{position:absolute;inset:0;margin:0;border-radius:20px;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .45s,box-shadow .45s}
+.deck .vid[data-pos="0"]{z-index:3;box-shadow:var(--sh2),0 40px 70px -30px rgba(0,40,40,.5)}
+.deck .vid[data-pos="1"]{z-index:2;transform:translate(5%,-8%) rotate(3deg) scale(.93);opacity:.8;pointer-events:none}
+.deck .vid[data-pos="2"]{z-index:1;transform:translate(10%,-15%) rotate(6deg) scale(.86);opacity:.55;pointer-events:none}
+.deck .vid[data-pos="out"]{z-index:4;transform:translate(-55%,8%) rotate(-9deg) scale(.95);opacity:0;pointer-events:none}
+.deck .yt .vl{font-size:18px}.deck .yt .vl small{display:block;font-size:13.5px;font-weight:400;opacity:.85;margin-top:2px}
+.sctl{display:flex;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+.sbtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--g);background:transparent;color:var(--g);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.sbtn:hover{background:var(--gd);border-color:var(--gd);color:#fff}.sbtn svg{width:20px;height:20px}
+.scount{font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:4.5em}.scount b{color:var(--g);font-size:22px;font-weight:500}
+.sdots{display:flex;gap:8px}.sdots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--g);background:transparent;padding:0;cursor:pointer;transition:background .2s,transform .2s}.sdots button[aria-current=true]{background:var(--g);transform:scale(1.15)}
+@media(max-width:900px){.stories{grid-template-columns:1fr}.deckwrap{padding:10% 8% 2% 0}}
+</style>
+<section class="band tint" id="participant-stories">
+  <div class="wrap stories">
+    <div>
+      <h2>Hear from participants</h2>
+      <p class="lead" style="margin-top:18px">Leaders from the INSEAD Lead the Future cohort share how the programme shaped their thinking and their organisations.</p>
+      <div class="sctl">
+        <button class="sbtn" type="button" id="sprev" aria-label="Previous story"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+        <button class="sbtn" type="button" id="snext" aria-label="Next story"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+        <span class="scount" aria-live="polite"><b id="snum">01</b> / 03</span>
+        <div class="sdots" id="sdots"><button type="button" aria-label="Story 1"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div>
+      </div>
+    </div>
+    <div class="deckwrap">
+      <div class="deck" id="deck">
+        <figure class="vid" data-pos="0"><a class="yt" href="https://www.youtube.com/watch?v=IUUcOGwrpec" target="_blank" rel="noopener" aria-label="Participant testimonial 1 (opens YouTube)"><img src="https://i.ytimg.com/vi/IUUcOGwrpec/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl">Participant story<small>Story 1 of 3</small></span></a></figure>
+        <figure class="vid" data-pos="1"><a class="yt" href="https://www.youtube.com/watch?v=Fs2KzxBigWE" target="_blank" rel="noopener" aria-label="Participant testimonial 2 (opens YouTube)"><img src="https://i.ytimg.com/vi/Fs2KzxBigWE/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl">Participant story<small>Story 2 of 3</small></span></a></figure>
+        <figure class="vid" data-pos="2"><a class="yt" href="https://www.youtube.com/watch?v=OBInIYUPDR8" target="_blank" rel="noopener" aria-label="Participant testimonial 3 (opens YouTube)"><img src="https://i.ytimg.com/vi/OBInIYUPDR8/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl">Participant story<small>Story 3 of 3</small></span></a></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sched{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+.rows{border-top:1px solid var(--line)}.rows div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--mut);font-size:15px}.rows dd{margin:0;font-weight:500;font-size:17px}.rows dd small{display:block;font-weight:400;color:var(--mut);font-size:14.5px;margin-top:2px}
+.rows .fee{font-size:28px;color:var(--g);font-weight:500;white-space:nowrap}
+.corp{background:var(--tint);border-radius:18px;padding:26px;box-shadow:var(--sh)}.corp h3{margin-bottom:10px}.corp p{color:var(--mut);font-size:15.5px}
+@media(max-width:860px){.sched{grid-template-columns:1fr}}@media(max-width:520px){.rows div{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="schedule">
+  <div class="wrap">
+    <h2>Cohort dates and fees</h2>
+    <div class="sched">
+      <dl class="rows" style="margin:0">
+        <div><dt>Programme start date</dt><dd>31 March 2027<small>Begins with a live virtual onboarding session</small></dd></div>
+        <div><dt>Programme end date</dt><dd>22 March 2028<small>Capstone and graduation on the Europe Campus, Fontainebleau, France</small></dd></div>
+        <div><dt>Duration and format</dt><dd>12 months · hybrid blended<small>Online + live virtual + three-day on-campus Capstone</small></dd></div>
+        <div><dt>Individual application deadline</dt><dd>24 March 2027, 11:00 am CET<small>3:30 pm IST</small></dd></div>
+        <div><dt>Programme fee</dt><dd><span class="fee">₹21,94,500</span><small>One-time fee. Fee subject to change.</small></dd></div>
+      </dl>
+      <aside class="corp">
+        <h3>Corporate and group enrolments</h3>
+        <p>Planning to nominate multiple leaders from your organisation? Contact TimesPro for preferential corporate rates and cohort support.</p>
+        <a class="btn ghost" href="#enquire" data-intent="advisor">Talk to TimesPro</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}.faq{border-top:1px solid var(--line)}@media(max-width:980px){.fq{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-weight:500;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-right:2px solid var(--g);border-bottom:2px solid var(--g);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{color:var(--mut);padding-right:44px}
+</style>
+<section class="band tint" id="faqs" style="box-shadow:inset 0 1px 0 var(--line)">
+  <div class="wrap fq">
+    <div><h2>Frequently asked questions</h2><p style="color:var(--mut);margin-top:18px">Can't find your answer? A TimesPro Programme Advisor can help.</p><a class="btn ghost" href="#enquire" data-intent="advisor">Speak to an advisor</a></div>
+    <div class="faq">
+      <details open><summary>How is the 12-month programme structured across online, virtual and on-campus formats?</summary><p>The journey spans approximately 12 months in a hybrid blended format. It begins with a half-day live virtual onboarding, followed by four asynchronous online core modules (four to six weeks each) paired with live virtual touchpoints, a live virtual programme on decision-making over three half days, three on-demand online electives (five weeks each, running in parallel), and a concluding three-day face-to-face Capstone workshop and graduation on the INSEAD Europe Campus in Fontainebleau, France.</p></details>
+      <details><summary>How do the elective modules work?</summary><p>At a live virtual Introduction to Electives session, you customise your learning by choosing any three electives from 12 on-demand online options across three streams (Sensing Value, Delivering Value and Sustaining Value). You can select any combination within or across streams, and each five-week elective includes applied exercises and reflections.</p></details>
+      <details><summary>What are Action Learning Practices (ALP) and the Core Project?</summary><p>Guided by an INSEAD Learning Coach, you complete Action Learning Practices across all four core modules to apply new frameworks directly to a real challenge in your role and organisation. You synthesise these weekly submissions into a Core Project, which you present for peer review during the live virtual Core Project Seminar.</p></details>
+      <details><summary>Is travel to France required for the Capstone module?</summary><p>Yes. The programme concludes with a three-day face-to-face Capstone module on the INSEAD Europe Campus in Fontainebleau, France (ending 22 March 2028), featuring two days of workshops and a live case, a half-day sector workshop and a half-day graduation ceremony.</p></details>
+      <details><summary>What credential and Affiliate benefits do graduates receive?</summary><p>Upon completing all programme activities and Action Learning Practices, you receive an official INSEAD Lead the Future Certificate of Completion and lifelong INSEAD Affiliate status, which includes a Premium subscription to the INSEAD Learning Hub, invitations to Affiliate webinars and pop-up programmes, and a 15% preferential fee rate on future Executive Education programmes.</p></details>
+      <details><summary>When is the application deadline and how can I check fee options?</summary><p>The individual application deadline for the 31 March 2027 cohort is 24 March 2027 at 11:00 am CET (3:30 pm IST). The programme fee is ₹21,94,500 (one-time fee), and you can contact TimesPro directly to enquire about corporate and group rates.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.enq .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}.enq-ctas{justify-content:flex-end}
+.enq h2{font-size:clamp(30px,3.8vw,44px)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:var(--sh2)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--tint);border-radius:14px;padding:5px;margin-bottom:20px}
+.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0}.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border-radius:10px;font-size:14px;line-height:1.25;cursor:pointer;color:var(--mut)}
+.seg input:checked+span{background:var(--gd);color:#fff;font-weight:500}.seg input:focus-visible+span{outline:3px solid #57AF80}
+.f{display:grid;gap:5px;margin-bottom:12px}.f label{font-size:14px;font-weight:500}
+.f input,.f select{font:16px Roboto,sans-serif;min-height:48px;padding:0 14px;border:1px solid #B2B8BC;border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.ph-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin:6px 0 18px}.chk input{width:20px;height:20px;margin-top:2px;accent-color:#00684B;flex:none}
+.err{color:#901526;font-size:13.5px;min-height:1em}
+.form .btn,.lead .btn[type=submit]{width:100%}.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.thanks h3{font-size:24px;color:var(--g);margin-bottom:10px}
+@media(max-width:860px){.enq .wrap{grid-template-columns:1fr}.enq-ctas{justify-content:flex-start}}
+</style>
+<section class="band enq" id="enquire">
+  <div class="wrap">
+    <div>
+      <h2>Ready to transform your leadership and reshape the future?</h2>
+      <p class="lead" style="margin-top:20px">Connect with a TimesPro Programme Advisor to discuss cohort fit, fee options or executive nominations.</p>
+    </div>
+    <div class="ctas enq-ctas"><a class="btn" href="#enquire" data-intent="brochure">Download brochure</a><a class="btn ghost" href="#enquire" data-intent="advisor">Speak to an advisor</a></div>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,40,40,.62);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s}
+.modal[hidden]{display:none}.modal.on{opacity:1}
+.dlg{position:relative;width:min(100%,460px);max-height:calc(100vh - 40px);overflow:auto;background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,32px);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:translateY(12px);transition:transform .25s}
+.modal.on .dlg{transform:none}
+.dlg h2{font-size:24px;color:var(--g);margin:0 44px 6px 0}.dlg .sub{color:var(--mut);font-size:15px;margin:0 0 18px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--ink);font:400 26px/1 Roboto,sans-serif;cursor:pointer}
+.x:hover{background:var(--tint2)}
+body.locked{overflow:hidden}
+@media(max-width:600px){.modal{place-items:end stretch;padding:0}.dlg{width:100%;max-height:92vh;border-radius:22px 22px 0 0}}
+</style>
+<div class="modal" id="modal" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <h2 id="m-title">Download the brochure</h2>
+    <p class="sub">Share your details and we'll send the INSEAD Lead the Future brochure to your inbox.</p>
+    <form class="lead" id="m-lead" novalidate>
+        <div class="seg" role="radiogroup" aria-label="I would like to">
+          <label><input type="radio" name="m-intent" value="brochure" checked><span>Download brochure</span></label>
+          <label><input type="radio" name="m-intent" value="advisor"><span>Speak to an advisor</span></label>
+        </div>
+        <div class="f"><label for="m-nm">Full name</label><input id="m-nm" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="m-em">Work email</label><input id="m-em" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="m-mb">Mobile number</label><div class="ph-row"><input value="+91" aria-label="Country code" readonly tabindex="-1"><input id="m-mb" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required></div></div>
+        <div class="f"><label for="m-ex">Total work experience</label><select id="m-ex" name="exp" required><option value="">Select</option><option>Under 8 years</option><option>8 to 12 years</option><option>13 to 20 years</option><option>Over 20 years</option></select></div>
+        <label class="chk"><input type="checkbox" id="m-ok" required><span>I agree to be contacted by TimesPro about INSEAD Lead the Future by phone, email or WhatsApp.</span></label>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit">Download brochure</button>
+        <p class="note">Prototype form: submissions are not sent anywhere.</p>
+      </form>
+      <div class="thanks" hidden><h3>Thank you</h3><p class="tymsg"></p><button class="btn ghost again" type="button">Send another enquiry</button></div>
+  </div>
+</div>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:40px 0 48px;background:#fff;color:#55595B}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:flex-start;justify-content:space-between}
+.foot .logos{display:flex;align-items:center;gap:32px}.foot .logos img:first-child{height:76px;width:auto}.foot .logos img:last-child{height:30px;width:auto}
+.foot p{font-size:13.5px;line-height:1.55;max-width:58ch;margin:0 0 8px}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DFE6EA;box-shadow:0 -8px 24px -16px rgba(0,0,0,.25)}.mbar .btn{min-height:46px;padding:0 10px;font-size:15px}body{padding-bottom:72px}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="logos"><img src="assets/insead-ee-logo.png" alt="INSEAD Executive Education" width="560" height="290"><img src="assets/timespro-logo-dark.png" alt="TimesPro" width="779" height="376"></div>
+    <div>
+      <p>INSEAD Lead the Future is delivered by INSEAD. Times Professional Learning (TimesPro), a division of Bennett, Coleman &amp; Co. Ltd, is INSEAD's marketing partner in India.</p>
+      <p>TimesPro, Opus Park, 5th and 6th Floor, Opp. SEEPZ Main Gate, Plot No. F-21, MIDC Central Road, SEEPZ, Andheri East, Mumbai 400093, India.</p>
+    </div>
+  </div>
+</footer>
+<div class="mbar"><a class="btn" href="#enquire" data-intent="brochure">Download brochure</a><a class="btn ghost" href="#enquire" data-intent="advisor">Speak to an advisor</a></div>
+
+<script>
+{
+  const labels={brochure:'Download brochure',advisor:'Speak to an advisor'};
+  const msgs={brochure:'Your INSEAD Lead the Future brochure is on its way to your inbox.',advisor:'A TimesPro Programme Advisor will call you shortly to discuss INSEAD Lead the Future.'};
+  const titles={brochure:['Download the brochure',"Share your details and we'll send the INSEAD Lead the Future brochure to your inbox."],advisor:['Speak to an advisor','Share your details and a TimesPro Programme Advisor will call you about INSEAD Lead the Future.']};
+  const forms={};
+  const initForm=p=>{
+    const form=document.getElementById(p+'lead'),box=form.parentElement,go=form.querySelector('button[type=submit]'),err=form.querySelector('.err'),ty=box.querySelector('.thanks');
+    const $=id=>document.getElementById(p+id);
+    const setIntent=v=>{const r=form.querySelector(`input[name="${p}intent"][value="${v}"]`);if(r){r.checked=true;go.textContent=labels[v]}};
+    form.addEventListener('change',e=>{if(e.target.name===p+'intent')go.textContent=labels[e.target.value]});
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const nm=$('nm').value.trim(),em=$('em').value.trim(),mb=$('mb').value.replace(/\D/g,''),ex=$('ex').value,ok=$('ok').checked;
+      let m='';
+      if(!nm)m='Please enter your full name.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))m='Please enter a valid email address.';else if(!/^[6-9]\d{9}$/.test(mb))m='Please enter a 10-digit Indian mobile number.';else if(!ex)m='Please select your total work experience.';else if(!ok)m='Please agree to be contacted so an advisor can reach you.';
+      err.textContent=m;if(m)return;
+      const v=form.querySelector(`input[name="${p}intent"]:checked`).value;ty.querySelector('.tymsg').textContent=msgs[v];form.hidden=true;ty.hidden=false;ty.querySelector('.again').focus();
+    });
+    ty.querySelector('.again').addEventListener('click',()=>{form.reset();setIntent('brochure');err.textContent='';form.hidden=false;ty.hidden=true});
+    const reset=()=>{if(form.hidden){form.reset();form.hidden=false;ty.hidden=true}err.textContent=''};
+    forms[p]={form,setIntent,reset};
+  };
+  initForm('h-');initForm('m-');
+  const modal=document.getElementById('modal'),dlg=modal.querySelector('.dlg');let lastFocus=null;
+  const setModalIntent=v=>{forms['m-'].setIntent(v);document.getElementById('m-title').textContent=titles[v][0];dlg.querySelector('.sub').textContent=titles[v][1]};
+  document.getElementById('m-lead').addEventListener('change',e=>{if(e.target.name==='m-intent')setModalIntent(e.target.value)});
+  const open=v=>{lastFocus=document.activeElement;forms['m-'].reset();setModalIntent(v||'brochure');modal.hidden=false;document.body.classList.add('locked');requestAnimationFrame(()=>modal.classList.add('on'));setTimeout(()=>document.getElementById('m-nm').focus(),60)};
+  const close=()=>{modal.classList.remove('on');document.body.classList.remove('locked');setTimeout(()=>{modal.hidden=true},200);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})};
+  document.querySelectorAll('a[data-intent]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.dataset.intent)}));
+  modal.querySelector('.x').addEventListener('click',close);
+  modal.addEventListener('mousedown',e=>{if(e.target===modal)close()});
+  document.addEventListener('keydown',e=>{
+    if(modal.hidden)return;
+    if(e.key==='Escape'){close();return}
+    if(e.key==='Tab'){const f=[...dlg.querySelectorAll('button,input:not([readonly]),select,a[href]')].filter(x=>!x.closest('[hidden]'));if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+  const deck=document.getElementById('deck');
+  if(deck){
+    const cards=[...deck.querySelectorAll('.vid')],dots=[...document.querySelectorAll('#sdots button')];let order=cards.map((_,i)=>i);
+    const render=skip=>{order.forEach((c,i)=>{if(c===skip)return;cards[c].dataset.pos=i;cards[c].inert=i>0});document.getElementById('snum').textContent='0'+(order[0]+1);dots.forEach((d,i)=>d.setAttribute('aria-current',i===order[0]))};
+    const next=()=>{const f=order.shift();order.push(f);cards[f].dataset.pos='out';cards[f].inert=true;render(f);setTimeout(()=>{cards[f].dataset.pos=order.indexOf(f)},380)};
+    const prev=()=>{order.unshift(order.pop());render()};
+    document.getElementById('snext').addEventListener('click',next);document.getElementById('sprev').addEventListener('click',prev);
+    dots.forEach((d,i)=>d.addEventListener('click',()=>{while(order[0]!==i)order.push(order.shift());render()}));
+    let sx=null;deck.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});deck.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)(dx<0?next:prev)();sx=null});
+    render();
+  }
+  const links=[...document.querySelectorAll('.jump nav a')];
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));const a=links.find(l=>l.classList.contains('on'));if(a){const nv=a.parentElement;nv.scrollTo({left:Math.max(0,a.offsetLeft-nv.offsetLeft-24),behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(l=>{const s=document.querySelector(l.getAttribute('href'));s&&io.observe(s)});
+}
+</script>
+</body>
+</html>
