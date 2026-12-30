@@ -3,7 +3,7 @@
 Prototype landing page for **INSEAD Lead the Future** (Batch 01), marketed in India by TimesPro.
 
 - `index.html` – the full page (HTML, CSS and JS in one file; Roboto from Google Fonts)
-- `assets/` – logos, INSEAD photography, programme video thumbnail and sample certificate
+- `assets/` – logos (INSEAD Executive Education and colour TimesPro), INSEAD photography, participant video frames, programme video thumbnail and sample certificate
 
 Open `index.html` in a browser to view it.
 
